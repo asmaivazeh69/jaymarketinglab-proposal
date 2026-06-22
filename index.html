@@ -4,7 +4,7 @@
 <script>document.documentElement.classList.add("js")</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>پروپوزال سوپر اپلیکیشن هوشمند زیبایی و سلامت دندان</title>
+<title>پروپوزال اپلیکیشن هوشمند زیبایی و سلامت دندان</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -464,6 +464,165 @@ footer .slogan{color:var(--lime-deep);font-weight:600;margin-bottom:8px}
   .split-h .sl,.split-h .sr{opacity:1;transform:none}
 }
 @media(max-width:760px){.scard{padding:26px 22px}}
+
+/* ---- native callout ---- */
+#native{padding-top:40px;padding-bottom:40px}
+.native-callout{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;
+  border:1px solid var(--line);border-radius:var(--radius);padding:34px 36px;
+  background:radial-gradient(600px 240px at 12% 0%,rgba(184,224,0,.10),transparent 60%),var(--card-2)}
+.native-callout h2{font-size:clamp(22px,3vw,32px);margin:12px 0 12px}
+.native-callout .lead{margin:0}
+.nc-right{display:grid;gap:12px}
+.nc-item{display:flex;align-items:center;gap:12px;font-size:14.5px;font-weight:600;color:var(--lavender);
+  border:1px solid var(--line-soft);border-radius:12px;padding:14px 16px;background:rgba(184,224,0,.04)}
+.nc-item svg{width:22px;height:22px;flex-shrink:0;stroke:var(--lime);fill:none;stroke-width:1.6}
+@media(max-width:820px){.native-callout{grid-template-columns:1fr;gap:22px}}
+/* ---- module icon hover-draw + click to expand ---- */
+.mod{cursor:pointer}
+.mod .ico{transition:transform .35s var(--e,cubic-bezier(.22,1,.36,1)),background .35s,border-color .35s}
+.mod .ico svg path,.mod .ico svg rect,.mod .ico svg circle,
+.scard-ico svg path,.scard-ico svg rect,.scard-ico svg circle{stroke-dasharray:260;stroke-dashoffset:0}
+.mod:hover .ico,.mod:focus-visible .ico{transform:rotate(-6deg) scale(1.1);border-color:var(--lime);background:rgba(184,224,0,.16)}
+.mod:hover .ico svg path,.mod:hover .ico svg rect,.mod:hover .ico svg circle,
+.scard:hover .scard-ico svg path{animation:icodraw .85s cubic-bezier(.4,0,.2,1)}
+@keyframes icodraw{from{stroke-dashoffset:260}to{stroke-dashoffset:0}}
+.mod-more{max-height:0;overflow:hidden;opacity:0;font-size:13px;color:var(--lav-dim);line-height:1.8;
+  transition:max-height .4s ease,opacity .3s ease,margin .3s,padding .3s}
+.mod.open .mod-more{max-height:220px;opacity:1;margin-top:14px;padding-top:13px;border-top:1px dashed var(--line-soft)}
+.mod-toggle{margin-top:14px;background:none;border:0;cursor:pointer;font-family:inherit;
+  font-size:12.5px;font-weight:600;color:var(--lime);display:inline-flex;align-items:center;gap:6px;padding:0}
+.mod-toggle .mt-chev{transition:transform .3s}
+.mod.open .mod-toggle .mt-chev{transform:rotate(180deg)}
+.mod.open .mod-toggle{opacity:.7}
+/* ---- stacking cards: opaque + glare follows cursor ---- */
+.scard{background:linear-gradient(155deg,#241043,#160029)}
+.scard .glare{transition:opacity .4s ease}
+/* ---- single price ---- */
+.plan-single{max-width:540px;margin:0 auto}
+.mvp-note{display:flex;align-items:flex-start;gap:12px;margin-top:16px;padding:16px 18px;
+  border:1px dashed var(--line);border-radius:var(--radius-sm);background:rgba(237,232,248,.03)}
+.mvp-note svg{width:20px;height:20px;flex-shrink:0;margin-top:2px;stroke:var(--lime);fill:none;stroke-width:1.8}
+.mvp-note p{font-size:13.5px;color:var(--lav-dim);line-height:1.8;margin:0}
+.p-amt.single div{justify-content:space-between}
+.p-amt.single .a-full{font-size:16px}
+/* ---- ribbon gantt (redesigned, distinct) ---- */
+.ribbon{max-width:920px;margin:0 auto}
+.ribbon-bar{display:flex;gap:6px;border-radius:16px;overflow:hidden}
+.seg{flex:1;padding:20px 12px;text-align:center;line-height:1.5}
+.seg b{font-size:14px;font-weight:800;display:block}
+.seg .sp{display:block;font-size:11.5px;font-weight:500;opacity:.85;margin-top:3px}
+.seg:nth-child(1){background:linear-gradient(135deg,#EDE8F8,#C9BBDF);color:var(--ink)}
+.seg:nth-child(2){background:linear-gradient(135deg,#D6EE6A,#B8E000);color:var(--ink)}
+.seg:nth-child(3){background:linear-gradient(135deg,#8EC900,#5b8a00);color:#fff}
+.seg:nth-child(4){background:linear-gradient(135deg,#5b2a86,#3B0764);color:#fff}
+.ribbon-ruler{display:flex;margin-top:10px}
+.ribbon-ruler span{flex:1;text-align:center;font-size:12px;color:var(--lav-faint)}
+@media(max-width:620px){.seg{padding:14px 6px}.seg b{font-size:12px}.seg .sp{font-size:10px}}
+/* ---- dots & circles flowchart (From Bottlenecks To Better Systems) ---- */
+.flow{position:relative;max-width:740px;margin:48px auto 0}
+.flow-track{position:absolute;right:31px;top:34px;bottom:34px;width:2px;background:rgba(237,232,248,.12);z-index:0}
+.flow-fill{position:absolute;right:31px;top:34px;width:2px;height:0;z-index:1;
+  background:linear-gradient(180deg,var(--purple),var(--lime));box-shadow:0 0 14px rgba(184,224,0,.5);transition:height .12s linear}
+.flow-fill::after{content:"";position:absolute;left:-4px;bottom:-3px;width:10px;height:10px;border-radius:50%;
+  background:var(--lime);box-shadow:0 0 16px 4px rgba(184,224,0,.55)}
+.flow-step{position:relative;display:flex;gap:22px;align-items:flex-start;padding-bottom:30px;z-index:2}
+.flow-step:last-child{padding-bottom:0}
+.flow-dot{width:64px;height:64px;flex-shrink:0;border-radius:50%;border:1.5px solid rgba(237,232,248,.15);
+  background:var(--ink-2);display:grid;place-items:center;color:var(--lav-faint);
+  transition:transform .6s cubic-bezier(.2,1,.3,1),border-color .6s,background .6s,color .6s,box-shadow .6s}
+.flow-dot svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.5}
+.js .flow-step .flow-text{opacity:.45;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease}
+.flow-step.active .flow-text{opacity:1;transform:none}
+.flow-step.active .flow-dot{transform:scale(1.08);border-color:var(--lime);background:rgba(184,224,0,.10);
+  color:var(--lime);box-shadow:0 0 0 5px rgba(184,224,0,.10)}
+.flow-text{padding-top:8px}
+.flow-text .fmonth{font-size:12.5px;font-weight:700;color:var(--lime-deep);margin-bottom:4px}
+.flow-text h3{font-size:18px;color:#fff;margin-bottom:5px}
+.flow-text p{font-size:13.5px;color:var(--lav-dim);max-width:52ch;line-height:1.85}
+.flow-text .fnote{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:600;color:var(--lime)}
+.flow-step.support .flow-dot{border-color:var(--line)}
+/* ---- single clean payment note ---- */
+.pay-note{display:flex;align-items:flex-start;gap:14px;margin-top:24px;padding:20px 24px;
+  border:1px solid var(--line);border-radius:var(--radius-sm);
+  background:linear-gradient(90deg,rgba(184,224,0,.06),transparent)}
+.pay-note svg{width:24px;height:24px;flex-shrink:0;margin-top:2px;stroke:var(--lime);fill:none;stroke-width:1.8}
+.pay-note p{font-size:14px;color:var(--lav-dim);line-height:1.85;margin:0}
+@media(prefers-reduced-motion:reduce){.js .flow-step .flow-text{opacity:1;transform:none}}
+
+/* ---- flowchart stacking hardening: dots opaque, always above the line ---- */
+.flow-track{z-index:0}
+.flow-fill{z-index:1}
+.flow-step{z-index:2}
+.flow-dot{position:relative;z-index:2;background:#190030}
+.flow-step.active .flow-dot{background:#241043}
+
+/* ===================== RESPONSIVE PASS ===================== */
+@media(max-width:760px){
+  .wrap{padding:0 18px}
+  section{padding:60px 0}
+  .section-head{margin-bottom:38px}
+  .native-callout{padding:26px 22px}
+  .acc-head{padding:16px 16px}
+  .acc-head .a-title{font-size:14px;gap:9px}
+  .acc-head .a-sum{font-size:13px}
+  .acc-body .inner{padding:0 16px 18px 16px}
+  .scard{padding:24px 20px}
+  .scard-title{font-size:20px}
+  .plan .price{font-size:38px}
+  .final-card{padding:44px 22px}
+}
+@media(max-width:600px){
+  /* ribbon stacks vertically so long phase labels stay readable */
+  .ribbon-bar{flex-direction:column;gap:8px}
+  .seg{border-radius:11px;padding:14px 16px;text-align:right;display:flex;align-items:center;justify-content:space-between}
+  .seg b{display:inline}
+  .seg .sp{margin-top:0;text-align:left}
+  .ribbon-ruler{display:none}
+  /* flowchart compacts */
+  .flow{margin-top:34px}
+  .flow-step{gap:16px}
+  .flow-dot{width:54px;height:54px}
+  .flow-dot svg{width:21px;height:21px}
+  .flow-track,.flow-fill{right:26px;top:29px;bottom:29px}
+  .flow-text{padding-top:4px}
+  .flow-text h3{font-size:16px}
+  .flow-text p{font-size:13px}
+  /* nav logo subtext can hide on very small screens */
+  .logo small{display:none}
+}
+@media(max-width:380px){
+  .hero h1{font-size:30px}
+  .seg .sp{font-size:10px}
+  .stat .s-num{font-size:24px}
+}
+
+.price-banner{display:grid;grid-template-columns:.82fr 1.18fr;gap:40px;align-items:center;
+  border:1px solid var(--line);border-radius:var(--radius);padding:38px 40px;
+  background:radial-gradient(520px 260px at 14% 0%,rgba(184,224,0,.10),transparent 60%),linear-gradient(180deg,var(--card-2),var(--ink-2));
+  box-shadow:var(--shadow)}
+.pb-kicker{font-size:13px;font-weight:600;color:var(--lime-deep)}
+.pb-price{font-size:clamp(40px,6vw,58px);font-weight:900;color:#fff;line-height:1;margin:10px 0 18px}
+.pb-price .u{font-size:.34em;font-weight:700;color:var(--lav-dim);margin-right:8px}
+.pb-time{display:inline-flex;align-items:center;gap:9px;font-size:14px;color:var(--lav-dim);
+  border:1px solid var(--line-soft);border-radius:999px;padding:8px 16px}
+.pb-time svg{width:18px;height:18px;stroke:var(--lime);fill:none;stroke-width:1.8}
+.pb-time b{color:#fff;margin-right:4px}
+.pb-feats{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0;padding:0;
+  border-right:1px solid var(--line-soft);padding-right:36px}
+.pb-feats li{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--lav-dim)}
+.pb-feats svg{width:18px;height:18px;flex-shrink:0;margin-top:3px;stroke:var(--lime);fill:none;stroke-width:2}
+@media(max-width:760px){
+  .price-banner{grid-template-columns:1fr;gap:22px;padding:30px 24px;text-align:center}
+  .pb-feats{grid-template-columns:1fr;border-right:0;padding-right:0;text-align:right}
+  .pb-time{margin:0 auto}
+}
+.ai-grid-3{grid-template-columns:repeat(3,1fr)}
+.ai-card .ai-kick{color:var(--lime-deep);font-weight:700}
+.ai-note{display:flex;align-items:flex-start;gap:12px;margin-top:20px;padding:18px 20px;
+  border:1px dashed var(--line);border-radius:var(--radius-sm);background:rgba(237,232,248,.03)}
+.ai-note svg{width:20px;height:20px;flex-shrink:0;margin-top:2px;stroke:var(--lime);fill:none;stroke-width:1.8}
+.ai-note p{font-size:13.5px;color:var(--lav-dim);line-height:1.8;margin:0}
+@media(max-width:760px){.ai-grid-3{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -482,7 +641,6 @@ footer .slogan{color:var(--lime-deep);font-weight:600;margin-bottom:8px}
       <a href="#ai">روش اجرا</a>
       <a href="#roadmap">نقشه راه</a>
       <a href="#payment">شرایط پرداخت</a>
-      <a class="nav-cta" href="#contact">شروع همکاری</a>
     </nav>
     <button class="nav-toggle" id="navtoggle" aria-label="منو">☰</button>
   </div>
@@ -499,7 +657,7 @@ footer .slogan{color:var(--lime-deep);font-weight:600;margin-bottom:8px}
           <path d="M4 6 Q60 50 116 6" stroke="#B8E000" stroke-width="5" stroke-linecap="round"/>
           <circle cx="60" cy="28" r="3" fill="#8EC900"/>
         </svg>
-        <h1>سوپر اپلیکیشن هوشمند<br><span class="hl">زیبایی و سلامت دندان</span></h1>
+        <h1>اپلیکیشن هوشمند<br><span class="hl">زیبایی و سلامت دندان</span></h1>
         <p class="lead">یک اکوسیستم کامل از رزرو نوبت، مشاور هوشمند، آنالیز پوست و لبخند با هوش مصنوعی، شبیه‌سازی چهره، کیف پول و باشگاه وفاداری. ساخته شده برای تبدیل کلینیک شما به یک پلتفرم درآمدزای ملی.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="#roadmap">
@@ -533,9 +691,9 @@ footer .slogan{color:var(--lime-deep);font-weight:600;margin-bottom:8px}
     </div>
 
     <div class="statband reveal">
-      <div class="stat"><div class="s-num fa-num"><span class="u">میلیارد</span>۴/۲۹</div><div class="s-lbl">ارزش کل پروژه (تومان)</div></div>
+      <div class="stat"><div class="s-num fa-num"><span class="u">میلیارد</span>۴/۲۹</div><div class="s-lbl">هزینهٔ اجرای پروژه</div></div>
       <div class="stat"><div class="s-num fa-num"><span class="u">ماژول</span>۱۰</div><div class="s-lbl">مستقل و مقیاس پذیر</div></div>
-      <div class="stat"><div class="s-num fa-num"><span class="u">ماه</span>۵</div><div class="s-lbl">تا تحویل نسخهٔ کامل</div></div>
+      <div class="stat"><div class="s-num fa-num"><span class="u">ماه</span>۴</div><div class="s-lbl">تا تحویل نسخهٔ کامل</div></div>
       <div class="stat"><div class="s-num fa-num"><span class="u">ماه</span>۳</div><div class="s-lbl">پشتیبانی فنی رایگان</div></div>
     </div>
   </div>
@@ -548,7 +706,7 @@ footer .slogan{color:var(--lime-deep);font-weight:600;margin-bottom:8px}
   <div class="wrap">
     <div class="section-head reveal">
       <span class="section-eyebrow">تیم سازنده</span>
-      <h2 class="split-h"><span class="sl">تیمی که می‌سازد،</span> <span class="sr">نه فقط وعده می‌دهد</span></h2>
+      <h2 class="split-h"><span class="sl">تیم سازنده</span> <span class="sr">و سوابق فنی</span></h2>
       <p class="lead">این اپلیکیشن توسط تیم Jay Marketing Lab ساخته می‌شود؛ تیمی با عمق علمی در هوش مصنوعی و سابقهٔ اجرای محصولات در سطح سازمانی در بازارهای جهانی.</p>
     </div>
     <div class="team-grid">
@@ -576,6 +734,25 @@ footer .slogan{color:var(--lime-deep);font-weight:600;margin-bottom:8px}
   </div>
 </section>
 
+
+<!-- ============ NATIVE APP CALLOUT ============ -->
+<section id="native">
+  <div class="wrap">
+    <div class="native-callout reveal">
+      <div class="nc-left">
+        <span class="section-eyebrow">تحویل واقعی</span>
+        <h2>یک اپلیکیشن بومی واقعی، نه وب‌اپ</h2>
+        <p class="lead">بسیاری از پیشنهادها در عمل یک وب‌اپ (PWA) تحویل می‌دهند که فقط شبیه اپ است. خروجی ما یک اپلیکیشن بومی iOS و Android است که در App Store و Google Play منتشر می‌شود؛ دو زبانه، فارسی و انگلیسی.</p>
+      </div>
+      <div class="nc-right">
+        <div class="nc-item"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 19h2"/></svg><span>اپ بومی iOS و Android</span></div>
+        <div class="nc-item"><svg viewBox="0 0 24 24"><path d="M4 3l11 9-11 9zM4 3l16 9-16 9"/></svg><span>انتشار در App Store و Google Play</span></div>
+        <div class="nc-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg><span>دو زبانه: فارسی و انگلیسی</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="modules">
   <div class="wrap">
     <div class="section-head reveal">
@@ -585,89 +762,86 @@ footer .slogan{color:var(--lime-deep);font-weight:600;margin-bottom:8px}
     </div>
 
     <div class="mod-grid">
-      <div class="mod reveal">
+      <div class="mod reveal" tabindex="0" role="button" aria-expanded="false">
         <span class="num fa-num">۰۱</span>
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
         <h3>مشاور هوشمند AI</h3>
         <p>پاسخ به سوالات رایج کاربر دربارهٔ کامپوزیت، لمینت، هزینه و زمان درمان، همراه با تشخیص اولیه و راهنمایی به مسیر درست.</p>
         <div class="chips"><span class="chip">چت متنی</span><span class="chip">تشخیص اولیه</span><span class="chip">اتصال به کارشناس</span></div>
+        <div class="mod-more">پایگاه دانش گسترده دربارهٔ کامپوزیت، لمینت، ایمپلنت و ارتودنسی، با امکان ارجاع به کارشناس انسانی در هر لحظه.</div>
+        <button class="mod-toggle" type="button">برای جزئیات بیشتر کلیک کنید <span class="mt-chev">&#9662;</span></button>
       </div>
-
-      <div class="mod reveal">
+      <div class="mod reveal" tabindex="0" role="button" aria-expanded="false">
         <span class="num fa-num">۰۲</span>
-        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></div>
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM8.5 8.5a1.5 1.5 0 1 0 0.001 0M21 15l-5-5L5 21"/></svg></div>
         <h3>آنالیز لبخند</h3>
         <p>کاربر عکس می‌گیرد یا آپلود می‌کند و هوش مصنوعی فاصلهٔ دندان، زردی، نامرتبی و شکستگی را بررسی و پیشنهاد درمان ارائه می‌دهد.</p>
         <div class="chips"><span class="chip">آپلود عکس</span><span class="chip">بینایی ماشین</span><span class="chip">پیشنهاد درمان</span></div>
+        <div class="mod-more">تشخیص فاصله، زردی، نامرتبی و شکستگی از روی یک عکس، با پیشنهاد درمان متناسب و دکمهٔ مشاهدهٔ شبیه‌سازی.</div>
+        <button class="mod-toggle" type="button">برای جزئیات بیشتر کلیک کنید <span class="mt-chev">&#9662;</span></button>
       </div>
-
-      <div class="mod reveal">
+      <div class="mod reveal" tabindex="0" role="button" aria-expanded="false">
         <span class="num fa-num">۰۳</span>
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 3v9l6 3"/></svg></div>
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9M12 3v9l6 3"/></svg></div>
         <h3>شبیه‌ساز کامپوزیت</h3>
         <p>نمایش قبل و بعد روی چهرهٔ کاربر در چهار مدل: Natural، VIP، Hollywood و Ultra White، همراه با نمایش پکیج و قیمت هر برند.</p>
         <div class="chips"><span class="chip">Natural</span><span class="chip">VIP</span><span class="chip">Hollywood</span><span class="chip">Ultra White</span></div>
+        <div class="mod-more">نمایش قبل و بعد روی چهرهٔ کاربر، همراه با قیمت هر پکیج و دکمهٔ رزرو نوبت در همان لحظه.</div>
+        <button class="mod-toggle" type="button">برای جزئیات بیشتر کلیک کنید <span class="mt-chev">&#9662;</span></button>
       </div>
-
-      <div class="mod reveal">
+      <div class="mod reveal" tabindex="0" role="button" aria-expanded="false">
         <span class="num fa-num">۰۴</span>
-        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 4h18v18H3zM16 2v4M8 2v4M3 10h18"/></svg></div>
         <h3>رزرو آنلاین نوبت</h3>
         <p>انتخاب شعبه از میان هشت شعبه، نمایش تقویم و ساعت‌های آزاد، پرداخت بیعانه از درگاه بانکی و صدور نوبت با اطلاع رسانی خودکار.</p>
         <div class="chips"><span class="chip">۸ شعبه</span><span class="chip">پرداخت بیعانه</span><span class="chip">SMS و واتساپ</span></div>
+        <div class="mod-more">انتخاب از هشت شعبه، نمایش ساعت‌های آزاد، پرداخت بیعانه و صدور نوبت با پیامک، واتساپ و پوش.</div>
+        <button class="mod-toggle" type="button">برای جزئیات بیشتر کلیک کنید <span class="mt-chev">&#9662;</span></button>
       </div>
-
-      <div class="mod reveal">
+      <div class="mod reveal" tabindex="0" role="button" aria-expanded="false">
         <span class="num fa-num">۰۵</span>
-        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.5a3 3 0 0 1 0 6M21 21v-2a4 4 0 0 0-3-3.8"/></svg></div>
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M9 7a3 3 0 1 0 0.01 0M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 3.5a3 3 0 0 1 0 6"/></svg></div>
         <h3>معرفی دوستان</h3>
         <p>تولید لینک اختصاصی برای هر کاربر، ثبت پورسانت پس از رزرو دوست و افزایش اعتبار کیف پول تا سقف یک میلیون تومان قابل برداشت.</p>
         <div class="chips"><span class="chip">لینک اختصاصی</span><span class="chip">پورسانت</span><span class="chip">اعتبار کیف پول</span></div>
+        <div class="mod-more">هر کاربر لینک اختصاصی می‌گیرد و با رزرو دوست، پورسانت و اعتبار قابل برداشت دریافت می‌کند.</div>
+        <button class="mod-toggle" type="button">برای جزئیات بیشتر کلیک کنید <span class="mt-chev">&#9662;</span></button>
       </div>
-
-      <div class="mod reveal">
+      <div class="mod reveal" tabindex="0" role="button" aria-expanded="false">
         <span class="num fa-num">۰۶</span>
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14l3-3 3 3 4-5"/></svg></div>
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M7 14l3-3 3 3 4-5"/></svg></div>
         <h3>پنل بلاگرها</h3>
         <p>داشبورد عملکرد با تعداد کلیک، لید، رزرو و مراجعه، محاسبهٔ خودکار پورسانت و درخواست تسویه با تایید مدیر حسابداری.</p>
         <div class="chips"><span class="chip">کلیک و لید</span><span class="chip">ROI</span><span class="chip">تسویه</span></div>
+        <div class="mod-more">گزارش کلیک، لید، رزرو و مراجعه، محاسبهٔ خودکار پورسانت و گردش کار تسویه با تایید حسابداری.</div>
+        <button class="mod-toggle" type="button">برای جزئیات بیشتر کلیک کنید <span class="mt-chev">&#9662;</span></button>
       </div>
-
-      <div class="mod reveal">
+      <div class="mod reveal" tabindex="0" role="button" aria-expanded="false">
         <span class="num fa-num">۰۷</span>
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 9l9-6 9 6v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></div>
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 9l9-6 9 6v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 22V12h6v10"/></svg></div>
         <h3>پنل مدیریت مرکزی</h3>
         <p>آمار فروش به تفکیک شعبه، پزشک و بازهٔ زمانی، آمار تبلیغات و بازده هر بلاگر، مدیریت کاربران، نوبت‌ها و گزارش‌های مالی.</p>
         <div class="chips"><span class="chip">فروش شعبه</span><span class="chip">آمار تبلیغات</span><span class="chip">گزارش مالی</span></div>
+        <div class="mod-more">آمار فروش به تفکیک شعبه و پزشک، بازده تبلیغات و بلاگرها، و گزارش‌های مالی در یک داشبورد.</div>
+        <button class="mod-toggle" type="button">برای جزئیات بیشتر کلیک کنید <span class="mt-chev">&#9662;</span></button>
       </div>
-
-      <div class="mod reveal">
+      <div class="mod reveal" tabindex="0" role="button" aria-expanded="false">
         <span class="num fa-num">۰۸</span>
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z"/></svg></div>
         <h3>رهگیری منبع ورودی</h3>
         <p>تشخیص اینکه هر کاربر از طریق بلاگر، لینک معرف یا ورود مستقیم آمده است تا اثر هر کانال جذب به صورت دقیق اندازه‌گیری شود.</p>
         <div class="chips"><span class="chip">بلاگر</span><span class="chip">معرف</span><span class="chip">مستقیم</span></div>
+        <div class="mod-more">انتساب هر کاربر به کانال ورودی برای سنجش دقیق اثر هر کانال جذب در فروش.</div>
+        <button class="mod-toggle" type="button">برای جزئیات بیشتر کلیک کنید <span class="mt-chev">&#9662;</span></button>
       </div>
-
-      <div class="mod reveal phase2">
-        <span class="tag-phase2">فاز دو</span>
-        <div class="ico"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></div>
+      <div class="mod reveal phase2" tabindex="0" role="button" aria-expanded="false">
+        <span class="tag-phase2">فاز ۲</span>
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M2 6h20v14H2zM2 10h20M6 15h4"/></svg></div>
         <h3>کیف پول و باشگاه مشتریان</h3>
         <p>کیف پول داخلی، امتیازدهی، باشگاه وفاداری و فروشگاه؛ بستری برای بازگشت کاربر و افزایش ارزش طول عمر مشتری.</p>
         <div class="chips"><span class="chip">کیف پول</span><span class="chip">امتیاز</span><span class="chip">وفاداری</span></div>
-      </div>
-    </div>
-
-    <!-- composite packages detail -->
-    <div class="break reveal" style="margin-top:30px">
-      <div class="acc-head" style="cursor:default">
-        <div class="a-title"><span class="a-no fa-num">★</span> لیست قیمت برندها در شبیه‌ساز (آفر ویژه، پس از ۵۰٪ تخفیف)</div>
-      </div>
-      <div style="padding:0 26px 22px">
-        <div class="acc-line"><span>پکیج اکونومی: کامپوزیت برزیلی و انگلیسی</span><span class="l-sum fa-num">واحدی ۲٬۹۵۰<span class="u"> تومان</span></span></div>
-        <div class="acc-line"><span>پکیج گلد: کامپوزیت سوییسی و آلمانی</span><span class="l-sum fa-num">۴٬۵۰۰ به بالا</span></div>
-        <div class="acc-line"><span>پکیج گلد VIP: سوییسی، آلمانی و آمریکایی (یک واحد رایگان)</span><span class="l-sum fa-num">۷٬۵۰۰ به بالا</span></div>
-        <div class="acc-line"><span>پکیج دایموند: آمریکایی، ایتالیایی و برند انحصاری اختصاصی (دو واحد رایگان)</span><span class="l-sum fa-num">۱۳٬۵۰۰ به بالا</span></div>
+        <div class="mod-more">کیف پول داخلی، امتیاز و باشگاه وفاداری برای افزایش بازگشت کاربر و ارزش طول عمر مشتری.</div>
+        <button class="mod-toggle" type="button">برای جزئیات بیشتر کلیک کنید <span class="mt-chev">&#9662;</span></button>
       </div>
     </div>
   </div>
@@ -747,52 +921,32 @@ footer .slogan{color:var(--lime-deep);font-weight:600;margin-bottom:8px}
 <section id="pricing">
   <div class="wrap">
     <div class="section-head reveal">
-      <span class="section-eyebrow">قیمت‌گذاری تفکیک شده</span>
+      <span class="section-eyebrow">قیمت‌گذاری شفاف</span>
       <h2>دقیقاً بدانید بابت هر بخش چقدر پرداخت می‌کنید</h2>
-      <p class="lead">پروژه به انتخاب شما در دو حالت قابل اجراست. هر ماژول جداگانه قیمت‌گذاری شده تا کنترل کامل بودجه در دست شما باشد.</p>
+      <p class="lead">یک قیمت روشن برای کل پروژه، با تفکیک کامل هر ماژول تا کنترل بودجه در دست شما باشد.</p>
     </div>
 
-    <div class="toggle-wrap reveal">
-      <div class="toggle" id="planToggle">
-        <span class="pill" id="pill"></span>
-        <button class="active" data-plan="full">سوپر اپلیکیشن کامل<small>۴/۲۹ میلیارد</small></button>
-        <button data-plan="mvp">نسخهٔ اولیه (MVP)<small>۲ میلیارد</small></button>
+    <div class="price-banner reveal">
+      <div class="pb-main">
+        <span class="pb-kicker">هزینهٔ کل پروژه</span>
+        <div class="pb-price fa-num">۴/۲۹<span class="u">میلیارد تومان</span></div>
+        <div class="pb-time"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>زمان تحویل <b class="fa-num">۴ ماه</b></span></div>
       </div>
+      <ul class="pb-feats">
+        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>هستهٔ پلتفرم، ثبت‌نام و داشبورد کاربر</li>
+        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>مرکز هوش مصنوعی متنی و تصویری</li>
+        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>شبیه‌ساز پیشرفته و گذرنامهٔ زیبایی</li>
+        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>رزرو نوبت و اتصال درگاه بانکی</li>
+        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>اکوسیستم رشد: معرفی دوستان، بلاگر، وفاداری و فروشگاه</li>
+        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>خدمات VIP، توریسم درمانی و پنل‌های مدیریتی</li>
+      </ul>
+    </div>
+    <div class="mvp-note reveal">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+      <p>اگر ترجیح می‌دهید کوچک‌تر شروع کنید، امکان تحویل یک نسخهٔ اولیه (MVP) با دامنهٔ محدودتر وجود دارد. دامنه و قیمت آن را با هم در جلسه تعیین می‌کنیم.</p>
     </div>
 
-    <div class="plan-grid">
-      <div class="plan featured reveal" data-plan-card="full">
-        <span class="plan-badge">
-          <svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z"/></svg>
-          پیشنهاد ما
-        </span>
-        <div class="p-kicker hot">سقف تا صفر</div>
-        <h3>سوپر اپلیکیشن کامل</h3>
-        <div class="price fa-num">۴/۲۹<span class="u">میلیارد تومان</span></div>
-        <ul class="p-feats">
-          <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>تمام بخش‌های نسخهٔ MVP</li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>شبیه‌ساز پیشرفته و گذرنامهٔ زیبایی</li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>مارکتینگ شبکه‌ای، وفاداری و فروشگاه</li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>خدمات VIP و توریسم درمانی</li>
-        </ul>
-        <div class="p-time"><span>زمان تحویل</span><b class="fa-num">۵ ماه</b></div>
-      </div>
-
-      <div class="plan reveal" data-plan-card="mvp">
-        <div class="p-kicker muted">شروع چابک</div>
-        <h3>نسخهٔ اولیه (MVP)</h3>
-        <div class="price fa-num">۲<span class="u">میلیارد تومان</span></div>
-        <ul class="p-feats">
-          <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>هستهٔ پلتفرم، ثبت‌نام و داشبورد اصلی</li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>مرکز هوش مصنوعی متنی و تصویری</li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>رزرو نوبت و اتصال درگاه بانکی</li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>پنل‌های مدیریتی کلینیک و بلاگر</li>
-        </ul>
-        <div class="p-time"><span>زمان تحویل</span><b class="fa-num">۲ تا ۳ ماه</b></div>
-      </div>
-    </div>
-
-    <p style="text-align:center;color:var(--lav-faint);font-size:13.5px;margin:30px 0 18px" class="reveal">جزئیات کامل قیمت هر ماژول تا سطح زیرماژول، روی هر بخش بزنید</p>
+    <p style="text-align:center;color:var(--lav-faint);font-size:13.5px;margin:30px 0 18px" class="reveal">تفکیک کامل قیمت هر بخش، روی هر مورد بزنید</p>
 
     <div class="break reveal">
       <div class="acc open" data-acc>
@@ -807,7 +961,6 @@ footer .slogan{color:var(--lime-deep);font-weight:600;margin-bottom:8px}
           <div class="acc-line"><span>سیستم رهگیری لینک بلاگرها (Referral Tracking)</span><span class="l-sum fa-num">۷۰٬۰۰۰٬۰۰۰<span class="u"> تومان</span></span></div>
         </div></div>
       </div>
-
       <div class="acc" data-acc>
         <button class="acc-head" data-acc-btn>
           <span class="a-title"><span class="a-no fa-num">۰۲</span> مرکز هوش مصنوعی متنی و تصویری</span>
@@ -816,10 +969,8 @@ footer .slogan{color:var(--lime-deep);font-weight:600;margin-bottom:8px}
         <div class="acc-body"><div class="inner">
           <div class="acc-line"><span>مشاور متنی هوشمند و پایگاه دانش کامپوزیت و لمینت</span><span class="l-sum">شامل</span></div>
           <div class="acc-line"><span>آنالیز تصویری لبخند و تشخیص مشکلات دندان</span><span class="l-sum">شامل</span></div>
-          <div class="acc-line"><span>موتور اولیهٔ شبیه‌سازی قبل و بعد</span><span class="l-sum">شامل</span></div>
         </div></div>
       </div>
-
       <div class="acc" data-acc>
         <button class="acc-head" data-acc-btn>
           <span class="a-title"><span class="a-no fa-num">۰۳</span> سیستم خدمات و رزرو نوبت</span>
@@ -827,11 +978,9 @@ footer .slogan{color:var(--lime-deep);font-weight:600;margin-bottom:8px}
         </button>
         <div class="acc-body"><div class="inner">
           <div class="acc-line"><span>انتخاب شعبه، تقویم و مدیریت ساعت‌های آزاد</span><span class="l-sum">شامل</span></div>
-          <div class="acc-line"><span>پرداخت بیعانه و اتصال درگاه بانکی</span><span class="l-sum">شامل</span></div>
-          <div class="acc-line"><span>صدور نوبت و اطلاع رسانی پیامک، واتساپ و پوش</span><span class="l-sum">شامل</span></div>
+          <div class="acc-line"><span>پرداخت بیعانه، اتصال درگاه و اطلاع رسانی خودکار</span><span class="l-sum">شامل</span></div>
         </div></div>
       </div>
-
       <div class="acc" data-acc>
         <button class="acc-head" data-acc-btn>
           <span class="a-title"><span class="a-no fa-num">۰۴</span> پنل‌های مدیریتی</span>
@@ -839,20 +988,48 @@ footer .slogan{color:var(--lime-deep);font-weight:600;margin-bottom:8px}
         </button>
         <div class="acc-body"><div class="inner">
           <div class="acc-line"><span>پنل مدیریت مرکزی، آمار فروش و گزارش‌های مالی</span><span class="l-sum">شامل</span></div>
-          <div class="acc-line"><span>پنل بلاگرها و مدیریت پورسانت</span><span class="l-sum">شامل</span></div>
-          <div class="acc-line"><span>مدیریت کاربران، شعب و پزشکان</span><span class="l-sum">شامل</span></div>
+          <div class="acc-line"><span>پنل بلاگرها، مدیریت پورسانت، کاربران، شعب و پزشکان</span><span class="l-sum">شامل</span></div>
         </div></div>
       </div>
-
+      <div class="acc" data-acc>
+        <button class="acc-head" data-acc-btn>
+          <span class="a-title"><span class="a-no fa-num">۰۵</span> شبیه‌ساز پیشرفته و گذرنامهٔ زیبایی</span>
+          <span class="a-right"><span class="a-sum fa-num">۷۰۰٬۰۰۰٬۰۰۰<span class="u">تومان</span></span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="acc-body"><div class="inner">
+          <div class="acc-line"><span>شبیه‌سازی Real-Time چهره و مدل‌های کامپوزیت</span><span class="l-sum">شامل</span></div>
+          <div class="acc-line"><span>گذرنامهٔ زیبایی و تاریخچهٔ درمان کاربر</span><span class="l-sum">شامل</span></div>
+        </div></div>
+      </div>
+      <div class="acc" data-acc>
+        <button class="acc-head" data-acc-btn>
+          <span class="a-title"><span class="a-no fa-num">۰۶</span> اکوسیستم رشد و درآمدزایی</span>
+          <span class="a-right"><span class="a-sum fa-num">۹۰۰٬۰۰۰٬۰۰۰<span class="u">تومان</span></span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="acc-body"><div class="inner">
+          <div class="acc-line"><span>معرفی دوستان، مارکتینگ شبکه‌ای و باشگاه وفاداری</span><span class="l-sum">شامل</span></div>
+          <div class="acc-line"><span>کیف پول داخلی، فروشگاه و آکادمی</span><span class="l-sum">شامل</span></div>
+        </div></div>
+      </div>
+      <div class="acc" data-acc>
+        <button class="acc-head" data-acc-btn>
+          <span class="a-title"><span class="a-no fa-num">۰۷</span> خدمات VIP و توریسم درمانی</span>
+          <span class="a-right"><span class="a-sum fa-num">۶۹۰٬۰۰۰٬۰۰۰<span class="u">تومان</span></span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="acc-body"><div class="inner">
+          <div class="acc-line"><span>مسیر اختصاصی VIP و خدمات توریسم درمانی</span><span class="l-sum">شامل</span></div>
+          <div class="acc-line"><span>تست نهایی، انتشار در استورها و تحویل کامل</span><span class="l-sum">شامل</span></div>
+        </div></div>
+      </div>
       <div class="break-total">
-        <span class="bt-l">جمع کل توسعهٔ نسخهٔ MVP</span>
-        <span class="bt-n fa-num">۲٬۰۰۰٬۰۰۰٬۰۰۰<span class="u">تومان</span></span>
+        <span class="bt-l">جمع کل توسعهٔ پروژه</span>
+        <span class="bt-n fa-num">۴٬۲۹۰٬۰۰۰٬۰۰۰<span class="u">تومان</span></span>
       </div>
     </div>
 
     <div class="gift reveal">
       <span class="g-ico"><svg viewBox="0 0 24 24"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></span>
-      هدیه: هر دو حالت قرارداد شامل ۳ ماه پشتیبانی فنی رایگان برای تضمین پایداری سیستم است.
+      هدیه: این پروژه شامل ۳ ماه پشتیبانی فنی رایگان برای تضمین پایداری سیستم است.
     </div>
   </div>
 </section>
@@ -861,36 +1038,32 @@ footer .slogan{color:var(--lime-deep);font-weight:600;margin-bottom:8px}
 <section id="ai">
   <div class="wrap">
     <div class="section-head reveal">
-      <span class="section-eyebrow">روش اجرای هوش مصنوعی</span>
-      <h2>کدام روش برای شما به‌صرفه‌تر است؟</h2>
-      <p class="lead">برای آنالیز پوست، چهره و لبخند دو مسیر پیش روی شماست. پیشنهاد فنی ما روش ابری است.</p>
+      <span class="section-eyebrow">موتور هوش مصنوعی</span>
+      <h2>موتور هوش مصنوعی را شما انتخاب می‌کنید</h2>
+      <p class="lead">پلتفرم با بهترین مدل‌های روز کار می‌کند. بسته به نیاز شما، می‌توان از Claude، OpenAI یا Gemini استفاده کرد.</p>
     </div>
 
-    <div class="ai-grid">
-      <div class="ai-card reco reveal">
-        <span class="ai-tag">پیشنهاد فنی ما</span>
-        <div class="ai-kick">روش اول</div>
-        <h3>هوش مصنوعی ابری گوگل (Gemini API)</h3>
-        <p>به سرویس قدرتمند گوگل متصل می‌شود؛ بدون نیاز به خرید سخت‌افزار و با راه‌اندازی سریع.</p>
-        <ul>
-          <li><span class="d"></span><span>هزینهٔ خرید سرور: <b>صفر تومان</b></span></li>
-          <li><span class="d"></span><span>هزینهٔ جاری سرور ایران: ماهانه <b class="fa-num">۳ تا ۵ میلیون</b> تومان</span></li>
-          <li><span class="d"></span><span>مصرف واقعی گوگل: ماهانه <b class="fa-num">۵۰ تا ۱۰۰ دلار</b></span></li>
-          <li><span class="d"></span><span>راه‌اندازی سریع و دقت بالا بدون هزینهٔ اولیه</span></li>
-        </ul>
+    <div class="ai-grid ai-grid-3">
+      <div class="ai-card reveal">
+        <div class="ai-kick">Anthropic</div>
+        <h3>Claude</h3>
+        <p>مناسب استدلال دقیق، گفتگوهای طولانی و حساسیت بالا به امنیت و حریم خصوصی دادهٔ بیماران.</p>
       </div>
+      <div class="ai-card reveal">
+        <div class="ai-kick">OpenAI</div>
+        <h3>GPT (OpenAI)</h3>
+        <p>اکوسیستم گسترده و توانایی قوی در پردازش متن و تصویر برای مشاور و آنالیز لبخند.</p>
+      </div>
+      <div class="ai-card reveal">
+        <div class="ai-kick">Google</div>
+        <h3>Gemini</h3>
+        <p>مدل چندوجهی گوگل، یکپارچه با سرویس‌های ابری و مناسب پردازش تصویری.</p>
+      </div>
+    </div>
 
-      <div class="ai-card alt reveal">
-        <div class="ai-kick">روش دوم</div>
-        <h3>سرور اختصاصی کلینیک</h3>
-        <p>مدل‌های هوش مصنوعی مستقیماً روی سرور خودتان نصب می‌شوند؛ داده‌ها کاملاً در اختیار شما می‌ماند.</p>
-        <ul>
-          <li><span class="d"></span><span>سخت‌افزار اولیه: <b class="fa-num">۲۵۰ تا ۳۵۰ میلیون</b> تومان</span></li>
-          <li><span class="d"></span><span>سرور فیزیکی با کارت گرافیک صنعتی (RTX 3090)</span></li>
-          <li><span class="d"></span><span>نگهداری دیتابیس: ماهانه <b class="fa-num">۲۵ تا ۳۵ میلیون</b> تومان</span></li>
-          <li><span class="d"></span><span>بدون پرداخت دلاری و با استقلال کامل داده</span></li>
-        </ul>
-      </div>
+    <div class="ai-note reveal">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+      <p>امکان اجرای مدل روی سرور اختصاصی کلینیک نیز وجود دارد. انتخاب نهایی موتور، جزئیات فنی و هزینه، در صورت تمایل شما، در مرحلهٔ استقرار و قرارداد مشخص می‌شود.</p>
     </div>
   </div>
 </section>
@@ -901,78 +1074,67 @@ footer .slogan{color:var(--lime-deep);font-weight:600;margin-bottom:8px}
     <div class="section-head reveal">
       <span class="section-eyebrow">نقشه راه</span>
       <h2 class="split-h"><span class="sl">از گلوگاه،</span> <span class="sr">تا سیستم بهتر</span></h2>
-      <p class="lead">مسیر ۵ ماهه تا تحویل کامل. هر فاز با خروجی مشخص و قابل تحویل، و پرداخت‌ها به همین دستاوردها گره خورده‌اند.</p>
+      <p class="lead">مسیر ۴ ماهه تا تحویل کامل. هر فاز با خروجی مشخص و قابل تحویل، و پرداخت‌ها به همین دستاوردها گره خورده‌اند.</p>
     </div>
 
-    <div class="gantt reveal">
-      <div class="gantt-grid">
-        <div class="g-corner">کارکردها</div>
-        <div class="g-month fa-num">ماه ۱</div>
-        <div class="g-month fa-num">ماه ۲</div>
-        <div class="g-month fa-num">ماه ۳</div>
-        <div class="g-month fa-num">ماه ۴</div>
-        <div class="g-month fa-num">ماه ۵</div>
-
-        <div class="g-row-label">طراحی و معماری</div>
-        <div class="g-track"><span class="g-bar" style="right:10%;width:80%;background:linear-gradient(90deg,#B8E000,#8EC900)"></span></div>
-        <div class="g-track"></div><div class="g-track"></div><div class="g-track"></div><div class="g-track"></div>
-
-        <div class="g-row-label">هسته و رزرو نوبت</div>
-        <div class="g-track"></div>
-        <div class="g-track"><span class="g-bar" style="right:20%;width:140%;background:linear-gradient(90deg,#8EC900,#5b8a00)"></span></div>
-        <div class="g-track"></div><div class="g-track"></div><div class="g-track"></div>
-
-        <div class="g-row-label">هوش مصنوعی</div>
-        <div class="g-track"></div><div class="g-track"></div>
-        <div class="g-track"><span class="g-bar" style="right:15%;width:150%;background:linear-gradient(90deg,#C9BBDF,#9A86B8)"></span></div>
-        <div class="g-track"></div><div class="g-track"></div>
-
-        <div class="g-row-label">اکوسیستم درآمدزایی</div>
-        <div class="g-track"></div><div class="g-track"></div><div class="g-track"></div>
-        <div class="g-track"><span class="g-bar" style="right:20%;width:150%;background:linear-gradient(90deg,#8EC900,#B8E000)"></span></div>
-        <div class="g-track"></div>
-
-        <div class="g-row-label">شبیه‌ساز، VIP و تست نهایی</div>
-        <div class="g-track"></div><div class="g-track"></div><div class="g-track"></div><div class="g-track"></div>
-        <div class="g-track"><span class="g-bar" style="right:10%;width:85%;background:linear-gradient(90deg,#B8E000,#8EC900)"></span></div>
+    <div class="ribbon reveal">
+      <div class="ribbon-bar">
+        <div class="seg"><b>فاز ۱</b><span class="sp">طراحی و معماری</span></div>
+        <div class="seg"><b>فاز ۲</b><span class="sp">هسته و رزرو</span></div>
+        <div class="seg"><b>فاز ۳</b><span class="sp">هوش مصنوعی و شبیه‌ساز</span></div>
+        <div class="seg"><b>فاز ۴</b><span class="sp">رشد، تست و انتشار</span></div>
       </div>
+      <div class="ribbon-ruler"><span>ماه ۱</span><span>ماه ۲</span><span>ماه ۳</span><span>ماه ۴</span></div>
     </div>
 
-    <div class="timeline" id="phaseTimeline"><span class="tl-fill" aria-hidden="true"></span>
-      <div class="tl-item reveal"><div class="tl-card">
-        <div class="tl-month">ماه ۱</div><h3>کشف، طراحی و معماری</h3>
-        <p>طراحی UI/UX تمام صفحات، نقشه‌کشی دیتابیس، تعریف معماری و طراحی هویت بصری برند.</p>
-        <span class="tl-link"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>متصل به قسط اول (۵۰٪)</span>
-      </div></div>
-
-      <div class="tl-item reveal"><div class="tl-card">
-        <div class="tl-month">ماه ۲</div><h3>هسته و ثبت‌نام کاربران</h3>
-        <p>کدنویسی Backend، احراز هویت، داشبورد کاربر و سیستم رزرو نوبت با اتصال تقویم.</p>
-        <span class="tl-link"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>ادامهٔ قسط اول (۵۰٪)</span>
-      </div></div>
-
-      <div class="tl-item reveal"><div class="tl-card">
-        <div class="tl-month">ماه ۳</div><h3>هوش مصنوعی</h3>
-        <p>اتصال مشاور متنی، آنالیز پوست و لبخند و راه‌اندازی موتور اولیهٔ شبیه‌سازی.</p>
-        <span class="tl-link"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>متصل به قسط دوم (۲۵٪)</span>
-      </div></div>
-
-      <div class="tl-item reveal"><div class="tl-card">
-        <div class="tl-month">ماه ۴</div><h3>اکوسیستم درآمدزایی</h3>
-        <p>کیف پول، مارکتینگ شبکه‌ای، باشگاه وفاداری، فروشگاه و آکادمی.</p>
-        <span class="tl-link"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>بخشی از فاز دو</span>
-      </div></div>
-
-      <div class="tl-item reveal"><div class="tl-card">
-        <div class="tl-month">ماه ۵</div><h3>تکمیل، تست و تحویل</h3>
-        <p>شبیه‌ساز پیشرفته، گذرنامهٔ زیبایی، خدمات VIP، اتصال درگاه بانکی، تست نهایی و انتشار نسخهٔ دو زبانه در App Store و Google Play.</p>
-        <span class="tl-link"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>متصل به قسط سوم و تسویه (۲۵٪)</span>
-      </div></div>
-
-      <div class="tl-item support reveal"><div class="tl-card">
-        <div class="tl-month">ماه ۶ تا ۸</div><h3>پشتیبانی فنی رایگان</h3>
-        <p>۳ ماه پشتیبانی، رفع باگ و تضمین پایداری سیستم پس از تحویل، بدون هزینه. پس از آن، در صورت تمایل با قرارداد پشتیبانی سالیانه در کنار شما می‌مانیم.</p>
-      </div></div>
+    <div class="flow" id="phaseFlow">
+      <span class="flow-track" aria-hidden="true"></span>
+      <span class="flow-fill" id="flowFill" aria-hidden="true"></span>
+      <div class="flow-step">
+        <div class="flow-dot"><svg viewBox="0 0 24 24"><path d="M17 17L21 21M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0z"/></svg></div>
+        <div class="flow-text">
+          <div class="fmonth">ماه ۱</div>
+          <h3>کشف، طراحی و معماری</h3>
+          <p>طراحی UI/UX تمام صفحات، نقشه‌کشی دیتابیس، تعریف معماری و طراحی هویت بصری برند.</p>
+          <span class="fnote">متصل به قسط اول (۵۰٪)</span>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-dot"><svg viewBox="0 0 24 24"><path d="M3 9l9-6 9 6v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 22V12h6v10"/></svg></div>
+        <div class="flow-text">
+          <div class="fmonth">ماه ۲</div>
+          <h3>هستهٔ پلتفرم و رزرو نوبت</h3>
+          <p>کدنویسی Backend، احراز هویت، داشبورد کاربر و سیستم رزرو نوبت با اتصال تقویم و درگاه بانکی.</p>
+          <span class="fnote">ادامهٔ قسط اول (۵۰٪)</span>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-dot"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9M12 3v9l6 3"/></svg></div>
+        <div class="flow-text">
+          <div class="fmonth">ماه ۳</div>
+          <h3>هوش مصنوعی و شبیه‌ساز</h3>
+          <p>اتصال مشاور متنی، آنالیز پوست و لبخند و راه‌اندازی موتور شبیه‌سازی قبل و بعد.</p>
+          <span class="fnote">متصل به قسط دوم (۲۵٪)</span>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-dot"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M7 14l3-3 3 3 4-5"/></svg></div>
+        <div class="flow-text">
+          <div class="fmonth">ماه ۴</div>
+          <h3>رشد، تست نهایی و انتشار</h3>
+          <p>اکوسیستم رشد و درآمدزایی، خدمات VIP، تست نهایی و انتشار نسخهٔ دو زبانه در App Store و Google Play.</p>
+          <span class="fnote">متصل به قسط سوم و تسویه (۲۵٪)</span>
+        </div>
+      </div>
+      <div class="flow-step support">
+        <div class="flow-dot"><svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/></svg></div>
+        <div class="flow-text">
+          <div class="fmonth">ماه ۵ تا ۷</div>
+          <h3>پشتیبانی فنی رایگان</h3>
+          <p>۳ ماه پشتیبانی، رفع باگ و تضمین پایداری سیستم پس از تحویل، بدون هزینه.</p>
+          <span class="fnote">بدون هزینه</span>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -1008,42 +1170,35 @@ footer .slogan{color:var(--lime-deep);font-weight:600;margin-bottom:8px}
       <div class="pay first reveal">
         <div class="pct fa-num">۵۰٪</div>
         <h3>قسط اول، پیش‌پرداخت</h3>
-        <div class="p-sub">آغاز پروژه</div>
-        <p>طراحی گرافیکی صفحات (UI/UX)، نقشه‌کشی دیتابیس و شروع کدنویسی هسته و ثبت‌نام کاربران.</p>
-        <div class="p-amt">
-          <div><span>کامل</span><span class="a-full fa-num">۲٬۱۴۵٬۰۰۰٬۰۰۰<span class="u"> ت</span></span></div>
-          <div><span>MVP</span><span class="a-mvp fa-num">۱٬۰۰۰٬۰۰۰٬۰۰۰<span class="u"> ت</span></span></div>
+        <div class="p-sub">فاز ۱ و ۲</div>
+        <p>طراحی صفحات (UI/UX)، نقشه‌کشی دیتابیس و کدنویسی هستهٔ پلتفرم، ثبت‌نام و سیستم رزرو نوبت.</p>
+        <div class="p-amt single">
+          <div><span>مبلغ قسط</span><span class="a-full fa-num">۲٬۱۴۵٬۰۰۰٬۰۰۰<span class="u"> ت</span></span></div>
         </div>
       </div>
-
       <div class="pay mid reveal">
         <div class="pct fa-num">۲۵٪</div>
         <h3>قسط دوم</h3>
-        <div class="p-sub">میانهٔ توسعه</div>
-        <p>پس از برنامه‌نویسی و اتصال بخش‌های هوش مصنوعی (چت و آنالیز تصویری) و سیستم رزرو نوبت.</p>
-        <div class="p-amt">
-          <div><span>کامل</span><span class="a-full fa-num">۱٬۰۷۲٬۵۰۰٬۰۰۰<span class="u"> ت</span></span></div>
-          <div><span>MVP</span><span class="a-mvp fa-num">۵۰۰٬۰۰۰٬۰۰۰<span class="u"> ت</span></span></div>
+        <div class="p-sub">فاز ۳</div>
+        <p>پس از اتصال هوش مصنوعی متنی و تصویری و راه‌اندازی موتور شبیه‌سازی قبل و بعد.</p>
+        <div class="p-amt single">
+          <div><span>مبلغ قسط</span><span class="a-full fa-num">۱٬۰۷۲٬۵۰۰٬۰۰۰<span class="u"> ت</span></span></div>
         </div>
       </div>
-
       <div class="pay last reveal">
         <div class="pct fa-num">۲۵٪</div>
         <h3>قسط سوم، تسویه</h3>
-        <div class="p-sub">تحویل نهایی</div>
-        <p>پس از اتصال درگاه بانکی، تست نهایی و تحویل کامل پروژه.</p>
-        <div class="p-amt">
-          <div><span>کامل</span><span class="a-full fa-num">۱٬۰۷۲٬۵۰۰٬۰۰۰<span class="u"> ت</span></span></div>
-          <div><span>MVP</span><span class="a-mvp fa-num">۵۰۰٬۰۰۰٬۰۰۰<span class="u"> ت</span></span></div>
+        <div class="p-sub">فاز ۴</div>
+        <p>پس از اکوسیستم رشد، تست نهایی، انتشار در استورها و تحویل کامل پروژه.</p>
+        <div class="p-amt single">
+          <div><span>مبلغ قسط</span><span class="a-full fa-num">۱٬۰۷۲٬۵۰۰٬۰۰۰<span class="u"> ت</span></span></div>
         </div>
       </div>
     </div>
 
-    <div class="notes">
-      <div class="note reveal"><b>تبصرهٔ ۱، افزودن قابلیت</b>هر فیچر یا قابلیت جدید خارج از این فهرست، با توافق طرفین و بر اساس برآورد مدت‌زمان توسعه (نفر‌ ساعت) محاسبه و به صورت الحاقیه به قرارداد افزوده می‌شود.</div>
-      <div class="note reveal"><b>تبصرهٔ ۲، هوش مصنوعی بومی</b>در صورت انتخاب روش سرور اختصاصی، تهیهٔ سرور و سخت‌افزار بر عهدهٔ کارفرماست و تحویل و آزمون این بخش روی سرور دموی مجری انجام می‌شود.</div>
-      <div class="note reveal"><b>تبصرهٔ ۳، مجوزها</b>دریافت نماد اعتماد (اینماد) و مجوزهای درگاه بانکی بر عهدهٔ کارفرماست؛ مجری صرفاً اتصال فنی آن را انجام می‌دهد.</div>
-      <div class="note reveal"><b>تبصرهٔ ۴، پشتیبانی بلندمدت</b>پس از پایان دورهٔ ۳ ماههٔ رایگان، در کنار شما هستیم تا اپلیکیشن همیشه پایدار و به‌روز بماند؛ این همراهی با قرارداد پشتیبانی سالیانه و مبلغ مورد توافق طرفین ادامه می‌یابد.</div>
+    <div class="pay-note reveal">
+      <svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <p>نگهداری و افزودن قابلیت‌های جدید و پیشرفته در قرارداد نهایی مشخص می‌شود. این پروژه شامل ۳ ماه پشتیبانی فنی رایگان پس از تحویل است.</p>
     </div>
   </div>
 </section>
@@ -1055,8 +1210,7 @@ footer .slogan{color:var(--lime-deep);font-weight:600;margin-bottom:8px}
     <h2>بیایید این پلتفرم را به یک محصول ملی تبدیل کنیم</h2>
     <p class="lead">از نسخهٔ چابک MVP شروع می‌کنیم و قدم‌به‌قدم تا اکوسیستم کامل پیش می‌رویم. آمادهٔ گفتگو دربارهٔ زمان‌بندی و شروع پروژه هستیم.</p>
     <div class="final-cta">
-      <a class="btn btn-primary" href="#top">شروع همکاری</a>
-      <a class="btn btn-ghost" href="#pricing">مرور دوبارهٔ قیمت‌ها</a>
+      <a class="btn btn-primary" href="#pricing">مرور قیمت‌ها و بخش‌های پروژه</a>
     </div>
   </div>
 </div>
@@ -1076,29 +1230,29 @@ const navLinks=document.getElementById('navlinks');
 navToggle&&navToggle.addEventListener('click',()=>navLinks.classList.toggle('open'));
 navLinks&&navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
 
-// pricing toggle pill
+// pricing toggle pill (single-price layout: toggle removed, guard so nothing below breaks)
 const toggle=document.getElementById('planToggle');
-const pill=document.getElementById('pill');
-const btns=toggle.querySelectorAll('button');
-function movePill(btn){
-  pill.style.width=btn.offsetWidth+'px';
-  // RTL: position pill from the right edge of the container
-  const cRect=toggle.getBoundingClientRect();
-  const bRect=btn.getBoundingClientRect();
-  pill.style.right=(cRect.right-bRect.right)+'px';
+if(toggle){
+  const pill=document.getElementById('pill');
+  const btns=toggle.querySelectorAll('button');
+  function movePill(btn){
+    pill.style.width=btn.offsetWidth+'px';
+    const cRect=toggle.getBoundingClientRect();
+    const bRect=btn.getBoundingClientRect();
+    pill.style.right=(cRect.right-bRect.right)+'px';
+  }
+  function setPlan(plan){
+    btns.forEach(b=>b.classList.toggle('active',b.dataset.plan===plan));
+    document.querySelectorAll('[data-plan-card]').forEach(card=>{
+      card.classList.toggle('featured',card.dataset.planCard===plan);
+    });
+    const active=[...btns].find(b=>b.dataset.plan===plan);
+    movePill(active);
+  }
+  btns.forEach(b=>b.addEventListener('click',()=>setPlan(b.dataset.plan)));
+  window.addEventListener('load',()=>setPlan('full'));
+  window.addEventListener('resize',()=>{const a=[...btns].find(b=>b.classList.contains('active'));a&&movePill(a);});
 }
-function setPlan(plan){
-  btns.forEach(b=>b.classList.toggle('active',b.dataset.plan===plan));
-  document.querySelectorAll('[data-plan-card]').forEach(card=>{
-    const isActive=card.dataset.planCard===plan;
-    card.classList.toggle('featured',isActive);
-  });
-  const active=[...btns].find(b=>b.dataset.plan===plan);
-  movePill(active);
-}
-btns.forEach(b=>b.addEventListener('click',()=>setPlan(b.dataset.plan)));
-window.addEventListener('load',()=>setPlan('full'));
-window.addEventListener('resize',()=>{const a=[...btns].find(b=>b.classList.contains('active'));a&&movePill(a);});
 
 // accordion
 document.querySelectorAll('[data-acc-btn]').forEach(btn=>{
@@ -1208,6 +1362,48 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
       window.addEventListener('resize',h);
       window.addEventListener('load',onScroll);
       onScroll();
+    }
+  }
+})();
+</script>
+
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* module cards: click to expand */
+  document.querySelectorAll('.mod').forEach(function(card){
+    function toggle(){var o=card.classList.toggle('open');card.setAttribute('aria-expanded',o?'true':'false');}
+    card.addEventListener('click',function(e){ if(e.target.closest('a'))return; toggle(); });
+    card.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();} });
+  });
+  /* stacking cards: glare follows cursor (home.html style) */
+  document.querySelectorAll('.scard').forEach(function(card){
+    var glare=card.querySelector('.glare');
+    if(!glare)return;
+    card.addEventListener('mousemove',function(e){
+      var r=card.getBoundingClientRect();
+      glare.style.transform='translate('+((e.clientX-r.left)-r.width*0.8)+'px,'+((e.clientY-r.top)-r.height*0.8)+'px)';
+      glare.style.opacity='1';
+    });
+    card.addEventListener('mouseleave',function(){ glare.style.opacity=card.classList.contains('in')?'1':'0'; glare.style.transform=''; });
+  });
+  /* phase flowchart: scroll fill + sequential light-up */
+  var flow=document.getElementById('phaseFlow');
+  if(flow){
+    var steps=[].slice.call(flow.querySelectorAll('.flow-step'));
+    var fill=document.getElementById('flowFill');
+    if(reduce){ steps.forEach(function(s){s.classList.add('active');}); if(fill)fill.style.height='100%'; }
+    else{
+      var ticking=false;
+      function onScroll(){
+        var r=flow.getBoundingClientRect(), vh=window.innerHeight, line=vh*0.62;
+        var p=(line-r.top)/r.height; p=Math.max(0,Math.min(1,p));
+        if(fill) fill.style.height=(p*100)+'%';
+        steps.forEach(function(s){var ir=s.getBoundingClientRect(); s.classList.toggle('active',(ir.top+30)<line);});
+      }
+      function h(){ if(ticking)return; ticking=true; requestAnimationFrame(function(){onScroll();ticking=false;}); }
+      window.addEventListener('scroll',h,{passive:true}); window.addEventListener('resize',h);
+      window.addEventListener('load',onScroll); onScroll();
     }
   }
 })();
